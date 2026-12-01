@@ -8,6 +8,7 @@
 - **No Ingress in this demo**: a default deny also blocks traffic from the ingress controller, which would distract from the point.
 - **Egress as the first challenge**: students discover that DNS to CoreDNS must be allowed explicitly.
 - **Same-namespace access as a second challenge**: shows that a default deny also blocks Pods in the policy's own namespace, and practises `podSelector` in `from`. The clients live in `challenge.yml` so the main demo stays focused on namespaces.
+- **`terminationGracePeriodSeconds: 0` on the clients**: `sleep` as PID 1 ignores SIGTERM, so without it the clean up waits 30s per client; the clients hold no state, so killing them at once is safe.
 
 ## Folder numbering
 

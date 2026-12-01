@@ -13,6 +13,7 @@ Hands-on demos, one folder per topic, listed in workshop order in [README.md](RE
 - Default app image: `blauwelucht/kuard-amd64:1`. Client/utility pods: `busybox:1.37`.
 - Challenges give hints in the README, never a solution file.
 - All exercises after the Readiness probe demo give every container `resources`, a `livenessProbe` and a `readinessProbe` (kuard: `/healthy` and `/ready`, see `k8s-21-secret/kuard.yml`). Utility clients that only `sleep` (e.g. busybox) use `exec: ["true"]` probes.
+- Client pods that only `sleep` set `terminationGracePeriodSeconds: 0`: `sleep` as PID 1 ignores SIGTERM, so deletes would wait the full 30s grace period.
 
 ## Current state
 

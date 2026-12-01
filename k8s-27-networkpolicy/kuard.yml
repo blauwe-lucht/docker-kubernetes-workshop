@@ -77,6 +77,9 @@ metadata:
   name: client
   namespace: frontend
 spec:
+  # sleep doesn't listen to SIGTERM and since the container doesn't hold state,
+  # it can be safely killed immediately:
+  terminationGracePeriodSeconds: 0
   containers:
     - name: client
       image: busybox:1.37
@@ -102,6 +105,7 @@ metadata:
   name: client
   namespace: other
 spec:
+  terminationGracePeriodSeconds: 0
   containers:
     - name: client
       image: busybox:1.37
