@@ -2,7 +2,7 @@
 
 In the [Volumes demo](../k8s-17-volumes/) the Pod itself says where its data lives. Here that is split in two:
 
-- a **PersistentVolume** (PV) — a piece of storage, set up by the cluster administrator. Here it is a `hostPath`: the directory `/tmp/workshop` on the node;
+- a **PersistentVolume** (PV) — a piece of storage, set up by the cluster administrator. Here it is a `hostPath`: a directory on the node;
 - a **PersistentVolumeClaim** (PVC) — a request for storage by the application: "I need 1Gi, ReadWriteOnce, of class `hostpath-pv`".
 
 Kubernetes binds the claim to a volume that matches. The Deployment only refers to the claim, so it does not know or care where the data is stored.
@@ -10,6 +10,16 @@ Kubernetes binds the claim to a volume that matches. The Deployment only refers 
 ## Prerequisites
 
 `kuard.local` must resolve to `127.0.0.1` in your hosts file. This is set up in the [Ingress example](../k8s-05-ingress/).
+
+Create a directory with a text file in it, and point the PV in [kuard.yml](kuard.yml) to it:
+
+- **Windows** — create `C:\workshop` with a file `hello.txt` that contains some text. In `kuard.yml`, change the `hostPath` `path` to `/mnt/c/workshop`: that is how drive C: is reached from the Rancher Desktop VM.
+- **Linux** — keep `/tmp/workshop` and run:
+
+  ```bash
+  mkdir /tmp/workshop
+  echo "Hello from the host" > /tmp/workshop/hello.txt
+  ```
 
 ## Apply
 
@@ -22,53 +32,17 @@ Both show `STATUS` `Bound`: the claim found the volume. The PVC asks for 1Gi and
 
 ## See the effect
 
-### Open a shell on the node
+### Read the file in kuard
 
-`/tmp/workshop` is a directory on the node, not on your own machine. On Rancher Desktop the node runs inside a VM, so you cannot browse to it directly. A debug Pod can.
-
-Look up the name of your node and open a shell on it in a second terminal. Keep it open during the demo:
+Open <http://kuard.local>, go to **File system browser** and open `/mnt/hello.txt`: the file you created on your own machine. Or from the command line:
 
 ```bash
-kubectl get nodes
-kubectl debug node/<node-name> -it --image=busybox:1.37 --profile=general
+kubectl exec deploy/kuard -- cat /mnt/hello.txt
 ```
 
-`kubectl debug node/...` creates an ordinary Pod, named `node-debugger-<node-name>-<random>`, with a few special settings:
+Change the text of `hello.txt` and reload the page: kuard sees the change right away. It is the same file, not a copy.
 
-- it runs on exactly that node (`nodeName`);
-- it mounts the node's root directory `/` at `/host` in the container, so the node's `/tmp/workshop` is `/host/tmp/workshop`;
-- it shares the node's network and processes (`hostNetwork`, `hostPID`, `hostIPC`), so `ps` shows the node's processes, including the kuard containers.
-
-The other parameters:
-
-- `-it` — attach your terminal to the container, as with `kubectl exec -it`;
-- `--image=busybox:1.37` — the container image: a small image with a shell and basic tools;
-- `--profile=general` — which privileges the container gets. `general` is a sensible default for most debugging; others, like `netadmin` or `sysadmin`, add capabilities for specific jobs.
-
-The container runs as `root`, so it can change anything on the node. That makes it a powerful troubleshooting tool, and a reason to restrict who may create Pods on a real cluster.
-
-Kubernetes created `/tmp/workshop` when the first Pod started. It belongs to `root`, but kuard runs as user `nobody`. Make it writable for everyone:
-
-```bash
-ls -ld /host/tmp/workshop
-chmod 777 /host/tmp/workshop
-```
-
-### Write a file from a Pod
-
-In your first terminal:
-
-```bash
-kubectl exec deploy/kuard -- sh -c 'echo "Hello from $(hostname)" > /mnt/hello.txt'
-```
-
-The file appears on the node. In the debug shell:
-
-```bash
-cat /host/tmp/workshop/hello.txt
-```
-
-Open <http://kuard.local>, go to **File system browser** and open `/mnt`. Refresh a few times: each of the three Pods shows the same file. The access mode `ReadWriteOnce` means one **node** may mount the volume, not one Pod. With a single node all Pods share it.
+Refresh a few times: each of the three Pods shows the same file. The access mode `ReadWriteOnce` means one **node** may mount the volume, not one Pod. With a single node all Pods share it.
 
 ### Survive a restart
 
@@ -92,17 +66,4 @@ A `hostPath` volume ties the data to one node. A Pod that is scheduled on anothe
 kubectl delete -f kuard.yml
 ```
 
-The PV has `RECLAIM POLICY` `Retain`, the default for a PV you create yourself: deleting it leaves the data on the node. Check in the debug shell, then remove it:
-
-```bash
-cat /host/tmp/workshop/hello.txt
-rm -r /host/tmp/workshop
-exit
-```
-
-The debug Pod stays behind after you exit. Delete it:
-
-```bash
-kubectl get pods
-kubectl delete pod <node-debugger-pod-name>
-```
+The PV has `RECLAIM POLICY` `Retain`, the default for a PV you create yourself: deleting it leaves the data in place. `hello.txt` is still in your directory. Remove the directory yourself (Linux: `rm -r /tmp/workshop`).

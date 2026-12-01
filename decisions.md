@@ -35,9 +35,8 @@
 
 ## Persistent Volumes demo
 
-- **Look at the hostPath data with `kubectl debug node/...`**: works the same on k3s and on Rancher Desktop, where the node is inside a VM; students need no knowledge of WSL. One debug shell stays open for the whole demo.
-- **`chmod 777` in the debug shell**: Kubernetes creates the `hostPath` directory owned by root, and kuard runs as `nobody`.
-- **`/tmp/workshop` on every platform**: the path is inside the node, so students never need to change the manifest.
+- **Students create the file on their own machine, kuard only reads it**: Explorer shows the data outside the cluster directly, and reading needs no write permission for kuard, which runs as `nobody`.
+- **Windows path `/mnt/c/workshop`**: drive C: as seen from the Rancher Desktop VM, so the data is in `C:\workshop`.
 
 ## Resources and probes
 

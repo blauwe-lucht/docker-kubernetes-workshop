@@ -4,6 +4,10 @@
 
 - [ ] Move Kustomize entry in `README.md` to after Secret (before Helm)
 
+## Existing demos
+
+- [ ] Show `kubectl debug node/<node> -it --image=busybox:1.37 --profile=general` (node filesystem at `/host`) in a troubleshooting context, for example the DaemonSet demo
+
 ## New demos
 
 ### RBAC (`k8s-rbac/`)
