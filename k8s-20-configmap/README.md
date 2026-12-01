@@ -36,6 +36,10 @@ Open a shell in one of the containers and see the actual structure with:
 ls -al /config
 ```
 
+Each key is a symlink to `..data/<key>`, and `..data` is a symlink to a directory with a timestamp in its name, which holds the real files. When the ConfigMap changes, Kubernetes writes all new files to a new timestamped directory and then switches `..data` to it in one step. The application always sees either all old or all new values, never a mix.
+
+A key mounted as a single file with `subPath` skips this mechanism and is never updated while the Pod runs.
+
 You can change a config value without touching the image:
 
 ```bash
