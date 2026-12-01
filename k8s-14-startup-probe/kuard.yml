@@ -24,6 +24,15 @@ spec:
         timeoutSeconds: 2
         periodSeconds: 5
         failureThreshold: 1
+      readinessProbe:
+        httpGet:
+          path: /ready
+          port: 8080
+        initialDelaySeconds: 1
+        periodSeconds: 1
+        timeoutSeconds: 1
+        failureThreshold: 3
+        successThreshold: 1
       ports:
         - containerPort: 8080
           protocol: TCP

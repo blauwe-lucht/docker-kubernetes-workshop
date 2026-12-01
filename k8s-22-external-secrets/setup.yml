@@ -107,6 +107,13 @@ spec:
         - name: setup
           image: alpine/k8s:1.31.1
           command: ["/bin/bash", "/scripts/setup.sh"]
+          resources:
+            limits:
+              memory: 128Mi
+              cpu: "0.2"
+            requests:
+              memory: 64Mi
+              cpu: "0.1"
           volumeMounts:
             - name: scripts
               mountPath: /scripts

@@ -38,3 +38,9 @@
 - **Look at the hostPath data with `kubectl debug node/...`**: works the same on k3s and on Rancher Desktop, where the node is inside a VM; students need no knowledge of WSL. One debug shell stays open for the whole demo.
 - **`chmod 777` in the debug shell**: Kubernetes creates the `hostPath` directory owned by root, and kuard runs as `nobody`.
 - **`/tmp/workshop` on every platform**: the path is inside the node, so students never need to change the manifest.
+
+## Resources and probes
+
+- **Containers that run once get no probes**: no Service sends traffic to them, so readiness means nothing, and liveness would only restart a container that is meant to stop.
+- **RabbitMQ liveness: `rabbitmq-diagnostics -q ping`, 60s delay, every 30s**: a cheap check that does not restart a node that is slowly rejoining the cluster during the failover demo.
+- **Fluent Bit probes on its built-in HTTP server** (`/api/v1/health`, port 2020): the image has no shell, so `exec` probes cannot work.

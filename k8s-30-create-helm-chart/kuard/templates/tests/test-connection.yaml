@@ -10,7 +10,14 @@ metadata:
 spec:
   containers:
     - name: wget
-      image: busybox
+      image: busybox:1.37
       command: ["wget"]
       args: ["{{ include "kuard.fullname" . }}:{{ .Values.service.port }}"]
+      resources:
+        limits:
+          memory: 32Mi
+          cpu: "0.1"
+        requests:
+          memory: 16Mi
+          cpu: "0.05"
   restartPolicy: Never

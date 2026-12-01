@@ -4,10 +4,6 @@
 
 - [ ] Move Kustomize entry in `README.md` to after Secret (before Helm)
 
-## Existing demos
-
-- [ ] Check all demos after Readiness probe for `resources`, `livenessProbe` and `readinessProbe` on every container (see [CLAUDE.md](CLAUDE.md))
-
 ## New demos
 
 ### RBAC (`k8s-rbac/`)
