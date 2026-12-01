@@ -11,16 +11,6 @@
 
 ## New demos
 
-### Vertical Pod Autoscaler (`k8s-17-vertical-pod-autoscaler/`)
-
-On hold. Position: right after Horizontal Pod Autoscaler; renumber the folders after it.
-
-- [ ] Install VPA with the official chart (`helm repo add autoscalers https://kubernetes.github.io/autoscaler`, chart `autoscalers/vertical-pod-autoscaler`)
-- [ ] `kuard.yml` with oversized requests; `vpa.yml` with `updateMode: "Off"`, then switch to `InPlaceOrRecreate` (resize without restart, Kubernetes 1.33+)
-- [ ] `README.md` — HPA vs VPA, update modes, never both on the same CPU/memory metric
-- [ ] Verify: updater minimum replicas for in-place, minimum Kubernetes version on Rancher Desktop (VPA 1.8.x supports 1.36–1.38)
-- [ ] Author's k3s: delete the leftover VPA CRDs (not Helm-managed) before installing
-
 ### RBAC (`k8s-rbac/`)
 
 On hold. Position: after NetworkPolicy, before Kustomize.
@@ -64,7 +54,7 @@ Position: after DaemonSet, before StatefulSet simple.
 
 - [ ] `kuard.yml` — nodeAffinity example (preferred and required) plus a taint + toleration pair
 - [ ] `README.md` — on the single-node cluster: show a Pod stuck in `Pending` for an unmet required affinity or a taint without toleration, then fix it
-- [ ] Optional multi-node part via [kind](k8s-31-kind/) (self-study): Pods spread over nodes and avoid a tainted node
+- [ ] Optional multi-node part via [kind](k8s-32-kind/) (self-study): Pods spread over nodes and avoid a tainted node
 
 ## README final order (Kubernetes section)
 
@@ -99,6 +89,8 @@ Position: after DaemonSet, before StatefulSet simple.
 29. NetworkPolicy *(new)*
 30. RBAC *(new)*
 31. Helm
-32. Kubernetes Dashboard
-33. CRDs *(new)*
-34. kind *(self-study)*
+32. Vertical Pod Autoscaler
+33. Creating a Helm chart
+34. Kubernetes Dashboard
+35. CRDs *(new)*
+36. kind *(self-study)*

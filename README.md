@@ -236,11 +236,15 @@ Restrict which Pods may talk to each other: start from a default deny and allow 
 
 Use Helm to install and manage pre-packaged Kubernetes applications (charts) with a single command.
 
-### [Creating a Helm chart](./k8s-29-create-helm-chart/)
+### [Vertical Pod Autoscaler](./k8s-29-vertical-pod-autoscaler/)
+
+Install VPA with Helm and let it resize Pods to their actual usage, in place and without restarts.
+
+### [Creating a Helm chart](./k8s-30-create-helm-chart/)
 
 Write a small Helm chart for kuard from scratch and configure each environment with a values file.
 
-### [Kubernetes Dashboard](./k8s-30-dashboard/)
+### [Kubernetes Dashboard](./k8s-31-dashboard/)
 
 Inspect and manage cluster resources through a web-based UI using the Kubernetes Dashboard, installed via Helm.
 
@@ -248,6 +252,6 @@ Inspect and manage cluster resources through a web-based UI using the Kubernetes
 
 Not used during the training; try these in your own time.
 
-### [kind](./k8s-31-kind/)
+### [kind](./k8s-32-kind/)
 
 Spin up a real multi-node cluster with `kind` (Kubernetes IN Docker): each node runs as its own Docker container, so you can see Pods spread over several nodes instead of Rancher Desktop's single node.

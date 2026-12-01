@@ -13,7 +13,7 @@
 
 - **`<section>-NN-<description>`, numbered per section in `README.md` order**: the folder list matches the workshop order, so students find the next exercise at a glance.
 - **Number the current order, renumber on insert**: planned demos and reorders get their number when they land; renaming later folders is accepted.
-- **`k8s-29-create-helm-chart` right after Helm**: it builds on the Helm demo and is listed in `README.md`.
+- **`k8s-30-create-helm-chart` right after Helm**: it builds on the Helm demo and is listed in `README.md`.
 - **`vagrant-vmware-win11` unnumbered**: it is the author's Windows test VM, not an exercise.
 
 ## Horizontal Pod Autoscaler demo
@@ -23,3 +23,11 @@
 ## kind
 
 - **Last, as self-study**: kind is not used during the training. It needs Rancher Desktop's dockerd engine and switches the `kubectl` context, which would affect every demo after it.
+
+## Vertical Pod Autoscaler demo
+
+- **Right after Helm**: installing VPA with its official chart is a practical application of Helm, right after students learn it. The README links back to the HPA demo for the comparison.
+- **kuard starts with too small requests**: the updater updates Pods outside the recommended range right away, but leaves Pods within it alone for 12 hours. Starting too small makes the effect visible within minutes, with VPA's default settings.
+- **2 replicas**: the updater only updates workloads with at least 2 replicas.
+- **One replica per VPA component** (`values-vpa.yml`): the chart's default of 2 is more than a laptop needs.
+- **Clean up removes the CRDs explicitly**: the chart keeps them on `helm uninstall`; leftover CRDs not owned by a release block a later install.

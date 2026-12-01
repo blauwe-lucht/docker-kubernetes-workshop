@@ -11,7 +11,7 @@ The Ingress host is driven by `environment`, a value — deliberately *not* deri
 ## What's in the chart
 
 ```text
-k8s-29-create-helm-chart/
+k8s-30-create-helm-chart/
   demo-values.yml         # example values file — every configurable item, set explicitly
   kuard/
     Chart.yaml            # chart metadata
