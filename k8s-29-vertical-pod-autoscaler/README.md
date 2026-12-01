@@ -2,7 +2,7 @@
 
 The [Horizontal Pod Autoscaler](../k8s-16-horizontal-pod-autoscaler/) changes the **number** of Pods. A VerticalPodAutoscaler (VPA) changes the **size** of each Pod: it learns how much CPU and memory the containers use and adjusts their requests and limits.
 
-VPA is not part of Kubernetes itself. You install it with [Helm](../k8s-28-helm/). It runs three components:
+VPA is not part of Kubernetes itself. You install it with [Helm](../k8s-22-helm/). It runs three components:
 
 - **recommender** — watches usage and calculates recommended requests;
 - **updater** — applies the recommendations to running Pods;

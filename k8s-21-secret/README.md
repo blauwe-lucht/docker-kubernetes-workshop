@@ -4,7 +4,7 @@ A Secret is Kubernetes' way of storing sensitive values — passwords, tokens, k
 
 This demo reuses the ConfigMap from the previous example and adds a Secret (`secret-config`) holding a `user` and `password`. The Secret is mounted as a volume at `/secret`, so each key shows up there as a file — the same mechanism used for the ConfigMap at `/config`.
 
-> **Note:** base64 is encoding, not encryption. Anyone with read access to the Secret object (or etcd) can decode the values trivially. Secrets keep sensitive data out of Pod specs and image layers, but on their own they don't protect it at rest — see the [External Secrets example](../k8s-22-external-secrets/) for pulling real secrets from a proper secret store.
+> **Note:** base64 is encoding, not encryption. Anyone with read access to the Secret object (or etcd) can decode the values trivially. Secrets keep sensitive data out of Pod specs and image layers, but on their own they don't protect it at rest — see the [External Secrets example](../k8s-23-external-secrets/) for pulling real secrets from a proper secret store.
 
 ## Prerequisites
 

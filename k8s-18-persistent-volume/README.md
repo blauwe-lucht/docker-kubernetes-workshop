@@ -60,7 +60,7 @@ The new Pods still see the file. `/cache` is an `emptyDir` volume and starts emp
 
 A `hostPath` volume ties the data to one node. A Pod that is scheduled on another node finds an empty directory there. Real clusters use network storage that every node can reach, provisioned on demand. See the [next demo](../k8s-19-dynamically-provisioned-pv/).
 
-Three replicas sharing one `ReadWriteOnce` claim only works because this cluster has a single node. On a cluster with more nodes, Pods on a second node cannot mount the volume and hang in `ContainerCreating`. Use one replica per claim, a StatefulSet that gives every Pod its own claim (see the [StatefulSet demo](../k8s-25-statefulset-simple/)), or storage that supports `ReadWriteMany`. See [Access Modes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes) in the Kubernetes documentation.
+Three replicas sharing one `ReadWriteOnce` claim only works because this cluster has a single node. On a cluster with more nodes, Pods on a second node cannot mount the volume and hang in `ContainerCreating`. Use one replica per claim, a StatefulSet that gives every Pod its own claim (see the [StatefulSet demo](../k8s-26-statefulset-simple/)), or storage that supports `ReadWriteMany`. See [Access Modes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes) in the Kubernetes documentation.
 
 ## Clean up
 

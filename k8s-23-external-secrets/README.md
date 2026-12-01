@@ -7,7 +7,7 @@ ESO introduces two resources:
 - **ClusterSecretStore** — how to connect to the external store
 - **ExternalSecret** — which secrets to pull and how to map them into a Kubernetes Secret
 
-This demo uses [Infisical](https://infisical.com) as the external store, installed locally via Helm.
+This demo uses [Infisical](https://infisical.com) as the external store, installed locally with [Helm](../k8s-22-helm/).
 
 ## How it fits together
 

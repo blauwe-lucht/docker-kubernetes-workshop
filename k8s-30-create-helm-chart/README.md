@@ -1,6 +1,6 @@
 # Creating a Helm Chart
 
-The [Helm example](../k8s-28-helm/) installs a chart someone else wrote. This demo goes the other way: it's a small, complete Helm chart for kuard, written from scratch, meant as a starting point for your own application chart.
+The [Helm example](../k8s-22-helm/) installs a chart someone else wrote. This demo goes the other way: it's a small, complete Helm chart for kuard, written from scratch, meant as a starting point for your own application chart.
 
 It packages the same Deployment/ConfigMap/Secret/Service/Ingress from the [Secret example](../k8s-21-secret/), but templated so common per-environment differences — environment, image version, a startup argument — become a values file (or `-n` flag) instead of copy-pasted YAML files.
 

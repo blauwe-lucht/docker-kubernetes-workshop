@@ -208,33 +208,33 @@ Externalise configuration from the container image using a ConfigMap, injected a
 
 Store sensitive values such as passwords separately from other configuration using a Secret, injected as environment variables or a mounted file.
 
-### [External Secrets](./k8s-22-external-secrets/)
+### [Helm](./k8s-22-helm/)
+
+Use Helm to install and manage pre-packaged Kubernetes applications (charts) with a single command.
+
+### [External Secrets](./k8s-23-external-secrets/)
 
 Pull secret values from an external store (Infisical) into Kubernetes Secrets automatically using the External Secrets Operator, without ever committing sensitive values to git.
 
-### [Job and CronJob](./k8s-23-job/)
+### [Job and CronJob](./k8s-24-job/)
 
 Run a task to completion with a Job, and schedule recurring Jobs with a CronJob.
 
-### [DaemonSet](./k8s-24-daemonset/)
+### [DaemonSet](./k8s-25-daemonset/)
 
 Run exactly one Pod on every node in the cluster. Uses Fluent Bit as a practical example of a log collector that captures logs from all Pods on a node.
 
-### [StatefulSet](./k8s-25-statefulset-simple/)
+### [StatefulSet](./k8s-26-statefulset-simple/)
 
 Give each Pod a stable name, its own persistent storage, and an ordered startup sequence — and see how identity is preserved across restarts.
 
-### [StatefulSet — RabbitMQ with replication](./k8s-26-statefulset-rabbitmq/)
+### [StatefulSet — RabbitMQ with replication](./k8s-27-statefulset-rabbitmq/)
 
 Run a three-node RabbitMQ cluster with Quorum Queues to demonstrate replication and automatic failover when a node is lost.
 
-### [NetworkPolicy](./k8s-27-networkpolicy/)
+### [NetworkPolicy](./k8s-28-networkpolicy/)
 
 Restrict which Pods may talk to each other: start from a default deny and allow only traffic from one namespace.
-
-### [Helm](./k8s-28-helm/)
-
-Use Helm to install and manage pre-packaged Kubernetes applications (charts) with a single command.
 
 ### [Vertical Pod Autoscaler](./k8s-29-vertical-pod-autoscaler/)
 

@@ -1,9 +1,5 @@
 # Workshop todo
 
-## README reordering
-
-- [ ] Move Kustomize entry in `README.md` to after Secret (before Helm)
-
 ## Existing demos
 
 - [ ] Show `kubectl debug node/<node> -it --image=busybox:1.37 --profile=general` (node filesystem at `/host`) in a troubleshooting context, for example the DaemonSet demo
@@ -79,15 +75,15 @@ Position: after DaemonSet, before StatefulSet simple.
 20. Persistent Volumes
 21. ConfigMap
 22. Secret
-23. External Secrets
-24. Job / CronJob
-25. DaemonSet
-26. Pod Scheduling — Affinity & Taints *(new)*
-27. StatefulSet simple
-28. StatefulSet RabbitMQ
-29. NetworkPolicy *(new)*
-30. RBAC *(new)*
-31. Helm
+23. Helm
+24. External Secrets
+25. Job / CronJob
+26. DaemonSet
+27. Pod Scheduling — Affinity & Taints *(new)*
+28. StatefulSet simple
+29. StatefulSet RabbitMQ
+30. NetworkPolicy *(new)*
+31. RBAC *(new)*
 32. Vertical Pod Autoscaler
 33. Creating a Helm chart
 34. Kubernetes Dashboard
