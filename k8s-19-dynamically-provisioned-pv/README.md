@@ -7,6 +7,8 @@ The `local-path` StorageClass is built into K3s (Rancher Desktop). On a producti
 cluster, replace `local-path` with your platform's StorageClass (e.g. `rook-ceph-block`
 or `longhorn`) — everything else stays the same.
 
+The claim is `ReadWriteOnce`: on a cluster with more nodes, only Pods on one node can mount it. A Deployment's default rolling update starts the new Pod before it stops the old one; if the new Pod lands on another node, it waits for the volume forever. This lab has one node, so it works here. On a real cluster, use `strategy: type: Recreate` for a Deployment with a `ReadWriteOnce` claim. See [Access Modes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes) and [Recreate Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#recreate-deployment) in the Kubernetes documentation.
+
 ## Apply
 
 `kubectl apply -f kuard.yml`

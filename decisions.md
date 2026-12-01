@@ -37,6 +37,7 @@
 
 - **Students create the file on their own machine, kuard only reads it**: Explorer shows the data outside the cluster directly, and reading needs no write permission for kuard, which runs as `nobody`.
 - **Windows path `/mnt/c/workshop`**: drive C: as seen from the Rancher Desktop VM, so the data is in `C:\workshop`.
+- **Three replicas on one `ReadWriteOnce` claim (k8s-18), default rolling update (k8s-19)**: acceptable on a single-node lab; the READMEs note that this fails on a multi-node cluster and link to the Kubernetes documentation.
 
 ## Resources and probes
 
