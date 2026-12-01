@@ -32,3 +32,9 @@
 - **2 replicas**: the updater only updates workloads with at least 2 replicas.
 - **One replica per VPA component** (`values-vpa.yml`): the chart's default of 2 is more than a laptop needs.
 - **Clean up removes the CRDs explicitly**: the chart keeps them on `helm uninstall`; leftover CRDs not owned by a release block a later install.
+
+## Persistent Volumes demo
+
+- **Look at the hostPath data with `kubectl debug node/...`**: works the same on k3s and on Rancher Desktop, where the node is inside a VM; students need no knowledge of WSL. One debug shell stays open for the whole demo.
+- **`chmod 777` in the debug shell**: Kubernetes creates the `hostPath` directory owned by root, and kuard runs as `nobody`.
+- **`/tmp/workshop` on every platform**: the path is inside the node, so students never need to change the manifest.

@@ -6,7 +6,7 @@
 
 ## Existing demos
 
-- [ ] `k8s-18-persistent-volume` — check how to access the hostPath data on Windows (path is inside the Rancher Desktop VM, not directly on the host filesystem)
+- [ ] `k8s-18-persistent-volume` — verify on Rancher Desktop that the `kubectl debug node/...` shell shows `/tmp/workshop` (tested on k3s)
 - [ ] Check all demos after Readiness probe for `resources`, `livenessProbe` and `readinessProbe` on every container (see [CLAUDE.md](CLAUDE.md))
 
 ## New demos
