@@ -33,6 +33,10 @@
 
 - **Right after Secret, before External Secrets**: External Secrets (and the planned Sealed Secrets demo) install their components with Helm, so students learn charts and releases first.
 
+## Creating a Helm chart demo
+
+- **Show the `helm create` scaffold, then switch to the ready-made `kuard` chart**: students see the standard chart layout and where to start their own chart, and the `kuard` chart shows what such a chart looks like when it's filled in.
+
 ## Horizontal Pod Autoscaler demo
 
 - **Load from kuard's KeyGen workload**: it is built into kuard and started from the browser, so no extra load generator is needed. It runs in one Pod, which also shows that the HPA works on the average over all Pods.

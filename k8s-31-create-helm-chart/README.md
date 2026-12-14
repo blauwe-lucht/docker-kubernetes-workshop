@@ -8,6 +8,34 @@ Prefer a values file (`-f demo-values.yml`) over ad hoc `--set` flags. This is t
 
 The Ingress host is driven by `environment`, a value — deliberately *not* derived from the Kubernetes namespace. Namespace naming conventions (`<app>-<env>`, platform-mandated prefixes, collision-avoidance since namespace names are cluster-wide unique) don't always make a sensible subdomain, so this chart keeps "where it's deployed" (`-n <namespace>`) and "what it's called" (`environment`) as two independent choices — see `demo-values.yml`, which is deployed into namespace `kuard-demo` but sets `environment: demo`.
 
+## Start your own chart
+
+`helm create` scaffolds a new chart with a working nginx example:
+
+```bash
+helm create myapp
+```
+
+```text
+myapp/
+  Chart.yaml              # chart metadata: name, chart version, app version
+  values.yaml             # default configuration
+  .helmignore             # files left out when packaging
+  charts/                 # dependencies (other charts)
+  templates/
+    _helpers.tpl          # name/label helpers shared by every template
+    deployment.yaml
+    service.yaml
+    ingress.yaml
+    httproute.yaml        # Gateway API alternative to the Ingress
+    hpa.yaml
+    serviceaccount.yaml
+    NOTES.txt             # printed after install/upgrade
+    tests/test-connection.yaml   # `helm test` hook
+```
+
+Open the files to see how the templates read from `values.yaml`. For your own app, keep the layout and `_helpers.tpl`, and replace the rest with your manifests. The `kuard` chart below is the result of doing that for kuard.
+
 ## What's in the chart
 
 ```text
@@ -55,12 +83,12 @@ Liveness/readiness probes (`/healthy`, `/ready`) are fixed in the template, not 
 127.0.0.1 demo.kuard.local
 ```
 
-## Explore the chart before installing
+## Validate and explore the chart before installing
 
 ```bash
 helm lint ./kuard -f demo-values.yml
 helm template kuard ./kuard -f demo-values.yml                                    # render manifests locally
-helm install kuard ./kuard -f demo-values.yml --dry-run=client --debug            # render + validate against the cluster
+helm install kuard ./kuard -f demo-values.yml --dry-run=server --debug            # render + validate against the cluster
 ```
 
 ## Install with defaults
@@ -103,3 +131,5 @@ helm uninstall kuard
 helm uninstall kuard-demo --namespace kuard-demo
 kubectl delete namespace kuard-demo
 ```
+
+Delete the `myapp` folder.
