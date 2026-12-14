@@ -17,5 +17,4 @@ Hands-on demos, one folder per topic, listed in workshop order in [README.md](RE
 
 ## Current state
 
-- `k8s-28-networkpolicy/` is done and tested on k3s; still to be verified on Rancher Desktop.
-- RBAC (no folder yet) is planned in [todo.md](todo.md) and on hold.
+- `k8s-28-networkpolicy/` and `k8s-29-rbac/` are done and tested on k3s; still to be verified on Rancher Desktop.

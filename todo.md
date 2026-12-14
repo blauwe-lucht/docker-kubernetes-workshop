@@ -3,15 +3,9 @@
 ## Existing demos
 
 - [ ] Show `kubectl debug node/<node> -it --image=busybox:1.37 --profile=general` (node filesystem at `/host`) in a troubleshooting context, for example the DaemonSet demo
+- [ ] Verify `k8s-29-rbac` on Rancher Desktop (tested on k3s)
 
 ## New demos
-
-### RBAC (`k8s-rbac/`)
-
-On hold. Position: after NetworkPolicy, before Kustomize.
-
-- [ ] `kuard.yml` — ServiceAccount, Role (namespace-scoped), RoleBinding; show a pod running as that ServiceAccount
-- [ ] `README.md` — demonstrate `kubectl auth can-i` before and after the binding; explain ClusterRole vs Role, ClusterRoleBinding vs RoleBinding
 
 ### Sealed Secrets (`k8s-sealed-secrets/`)
 
@@ -49,7 +43,7 @@ Position: after DaemonSet, before StatefulSet simple.
 
 - [ ] `kuard.yml` — nodeAffinity example (preferred and required) plus a taint + toleration pair
 - [ ] `README.md` — on the single-node cluster: show a Pod stuck in `Pending` for an unmet required affinity or a taint without toleration, then fix it
-- [ ] Optional multi-node part via [kind](k8s-32-kind/) (self-study): Pods spread over nodes and avoid a tainted node
+- [ ] Optional multi-node part via [kind](k8s-33-kind/) (self-study): Pods spread over nodes and avoid a tainted node
 
 ## README final order (Kubernetes section)
 
@@ -83,7 +77,7 @@ Position: after DaemonSet, before StatefulSet simple.
 28. StatefulSet simple
 29. StatefulSet RabbitMQ
 30. NetworkPolicy *(new)*
-31. RBAC *(new)*
+31. RBAC
 32. Vertical Pod Autoscaler
 33. Creating a Helm chart
 34. Kubernetes Dashboard

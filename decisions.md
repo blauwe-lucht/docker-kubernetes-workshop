@@ -10,11 +10,23 @@
 - **Same-namespace access as a second challenge**: shows that a default deny also blocks Pods in the policy's own namespace, and practises `podSelector` in `from`. The clients live in `challenge.yml` so the main demo stays focused on namespaces.
 - **`terminationGracePeriodSeconds: 0` on the clients**: `sleep` as PID 1 ignores SIGTERM, so without it the clean up waits 30s per client; the clients hold no state, so killing them at once is safe.
 
+## RBAC demo
+
+- **After NetworkPolicy, before VPA and the Dashboard**: the Dashboard demo binds a ServiceAccount to `cluster-admin`, which students then understand.
+- **Real users with client certificates, not `kubectl --as`**: students log in as the user and run into RBAC themselves, and see that Kubernetes has no user objects: the certificate's CN and O are the user and group.
+- **Two users, `dev` (manages Deployments) and `auditor` (only reads)**: deploying next to only looking shows the difference between roles side by side; both are refused before `rbac.yml` is applied, which separates authentication from authorization.
+- **Bindings to groups (`developers`, `auditors`), named differently from the namespace (`webapp`)**: binding groups is the common practice with an identity provider, and distinct names keep group and namespace apart as concepts.
+- **Own Roles (`developer`, `auditor`) instead of the built-in `edit` and `view`**: students read every rule they grant, and see that anything not listed is denied. Reusing a built-in ClusterRole is practised in the "Audit the whole cluster" challenge.
+- **First challenge: `kubectl get nodes` for developers**: the Role doesn't allow it, the command is familiar, and the fix needs a self-written ClusterRole plus a ClusterRoleBinding, which also shows that RBAC permissions add up.
+- **One kubeconfig file and terminal per user**: the student's own kubeconfig stays untouched, so admin access is never lost, and deleting the files removes the users.
+- **Certificates valid for 24 hours**: a client certificate cannot be revoked.
+- **No Pod mounting a Secret to show RBAC**: mounts are authorized for the kubelet, not for the Pod or its creator, so RBAC on Secrets does not stop them; that would only show a gotcha.
+
 ## Folder numbering
 
 - **`<section>-NN-<description>`, numbered per section in `README.md` order**: the folder list matches the workshop order, so students find the next exercise at a glance.
 - **Number the current order, renumber on insert**: planned demos and reorders get their number when they land; renaming later folders is accepted.
-- **`k8s-30-create-helm-chart` near the end**: writing a chart is a deeper follow-up to the Helm demo, after students have used several charts.
+- **`k8s-31-create-helm-chart` near the end**: writing a chart is a deeper follow-up to the Helm demo, after students have used several charts.
 - **`vagrant-vmware-win11` unnumbered**: it is the author's Windows test VM, not an exercise.
 
 ## Helm demo

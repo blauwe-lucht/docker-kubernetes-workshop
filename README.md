@@ -236,15 +236,19 @@ Run a three-node RabbitMQ cluster with Quorum Queues to demonstrate replication 
 
 Restrict which Pods may talk to each other: start from a default deny and allow only traffic from one namespace.
 
-### [Vertical Pod Autoscaler](./k8s-29-vertical-pod-autoscaler/)
+### [RBAC](./k8s-29-rbac/)
+
+Create two users with client certificates and use RoleBindings so one may deploy an app and the other may only look.
+
+### [Vertical Pod Autoscaler](./k8s-30-vertical-pod-autoscaler/)
 
 Install VPA with Helm and let it resize Pods to their actual usage, in place and without restarts.
 
-### [Creating a Helm chart](./k8s-30-create-helm-chart/)
+### [Creating a Helm chart](./k8s-31-create-helm-chart/)
 
 Write a small Helm chart for kuard from scratch and configure each environment with a values file.
 
-### [Kubernetes Dashboard](./k8s-31-dashboard/)
+### [Kubernetes Dashboard](./k8s-32-dashboard/)
 
 Inspect and manage cluster resources through a web-based UI using the Kubernetes Dashboard, installed via Helm.
 
@@ -252,6 +256,6 @@ Inspect and manage cluster resources through a web-based UI using the Kubernetes
 
 Not used during the training; try these in your own time.
 
-### [kind](./k8s-32-kind/)
+### [kind](./k8s-33-kind/)
 
 Spin up a real multi-node cluster with `kind` (Kubernetes IN Docker): each node runs as its own Docker container, so you can see Pods spread over several nodes instead of Rancher Desktop's single node.
