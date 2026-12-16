@@ -82,6 +82,18 @@ The status should show `Ready`. Open <http://kuard.local> and go to **Server Env
 
 Neither `clustersecretstore.yml` nor `kuard.yml` contains any sensitive data — both are safe to commit to git.
 
+## View the secrets in Infisical
+
+The chart doesn't expose Infisical's web UI through an Ingress, so forward a local port to its Service:
+
+```bash
+kubectl port-forward -n infisical svc/infisical-infisical-standalone-infisical 8080:8080
+```
+
+Open <http://localhost:8080> and log in with the admin user the setup job created: `admin@workshop.local` / `Workshop123!`. Open the project `demo` and the `dev` environment to see `user` and `password`.
+
+Stop the port-forward with `Ctrl+C`.
+
 ## How ESO authenticates to Infisical
 
 The setup job bootstraps the Infisical instance via API and stores the resulting identity access token in the `infisical-creds` Kubernetes Secret (in the `infisical` namespace). `ClusterSecretStore` uses Token Auth, passing this token on every request to the Infisical API.
