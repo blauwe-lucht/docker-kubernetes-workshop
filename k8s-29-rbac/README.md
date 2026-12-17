@@ -4,7 +4,7 @@ Every request to the Kubernetes API is made by someone. Role-Based Access Contro
 
 This demo creates two users for namespace `webapp`: `dev`, who may deploy the app, and `auditor`, who may only look.
 
-Kubernetes has no user objects. It trusts whoever presents a certificate signed by the cluster's CA: the certificate's CN is the user name, its O the group. In production an identity provider (OIDC) usually fills this role; certificates keep the demo self-contained.
+Kubernetes has no user objects. It trusts whoever presents a certificate signed by the cluster's CA: the certificate's CN is the user name, its O the group. In production an identity provider (OIDC) usually fills this role; certificates keep this demo self-contained.
 
 ## How RBAC works
 
