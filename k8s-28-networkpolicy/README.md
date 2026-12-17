@@ -75,7 +75,7 @@ Hints:
 
 ### Allow within the namespace
 
-Add two clients to the `backend` namespace, next to kuard:
+Add two clients (`trusted` and `untrusted`) to the `backend` namespace, next to kuard, using the `challenge.yml` manifest:
 
 ```bash
 kubectl apply -f challenge.yml
