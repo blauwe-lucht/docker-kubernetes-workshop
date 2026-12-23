@@ -4,10 +4,6 @@ The [Helm example](../k8s-22-helm/) installs a chart someone else wrote. This de
 
 It packages the same Deployment/ConfigMap/Secret/Service/Ingress from the [Secret example](../k8s-21-secret/), but templated so common per-environment differences — environment, image version, a startup argument — become a values file (or `-n` flag) instead of copy-pasted YAML files.
 
-Prefer a values file (`-f demo-values.yml`) over ad hoc `--set` flags. This is the Infrastructure-as-Code principle at work: a file is versionable, reviewable in a PR/MR, and reproducible by anyone who checks it out — a `--set` flag someone typed once lives only in their shell history. [demo-values.yml](demo-values.yml) in this directory sets every configurable value in the chart as a working example.
-
-The Ingress host is driven by `environment`, a value — deliberately *not* derived from the Kubernetes namespace. Namespace naming conventions (`<app>-<env>`, platform-mandated prefixes, collision-avoidance since namespace names are cluster-wide unique) don't always make a sensible subdomain, so this chart keeps "where it's deployed" (`-n <namespace>`) and "what it's called" (`environment`) as two independent choices — see `demo-values.yml`, which is deployed into namespace `kuard-demo` but sets `environment: demo`.
-
 ## Start your own chart
 
 `helm create` scaffolds a new chart with a working nginx example:
