@@ -60,7 +60,7 @@ Namespace isn't a value here — it's set with `helm install/upgrade -n <namespa
 
 | Value | Default | Effect |
 | --- | --- | --- |
-| `environment` | `dev` | Builds the Ingress host: `prd` → the bare `kuard.local`, anything else → `<environment>.kuard.local`. Not tied to the Kubernetes namespace — see above. |
+| `environment` | `dev` | Builds the Ingress host: `prd` → the bare `kuard.local`, anything else → `<environment>.kuard.local`. Not tied to the Kubernetes namespace. |
 | `image.tag` | `blue` | kuard version to run — `blue`, `green`, or `purple` (see [k8s-04-deploy](../k8s-04-deploy/)); enforced by `values.schema.json`. The image repository itself is fixed (not a value) — the chart's probes, env vars, and startup command are all specific to kuard, so swapping in an unrelated image wouldn't work anyway. |
 | `startParam` | `""` (empty) | Argument passed to the `/kuard` binary on startup. Left empty, no `command`/`args` override is rendered at all. |
 | `bindMounts` | `[]` (none) | Extra host bind mounts (`hostPath` volumes), each `{name, hostPath, mountPath, readOnly}`; enforced by `values.schema.json`. |
